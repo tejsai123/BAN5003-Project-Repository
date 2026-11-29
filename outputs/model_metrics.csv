@@ -1,0 +1,4 @@
+split,model,n_orders,top_5_pct_count,precision_at_5_pct,recall_at_5_pct,lift_at_5_pct
+validation,LogisticRegression,14403,720,0.3056,0.3531,7.06
+validation,HistGradientBoosting,14403,720,0.2958,0.3419,6.84
+test,LogisticRegression,14403,720,0.2708,0.315,6.3

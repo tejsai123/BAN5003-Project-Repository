@@ -1,0 +1,2 @@
+order_id,late_risk_score,days_past_shipping_limit,days_left_until_promise,is_same_state,customer_state,seller_state
+4505acb3759da6b9c7d79a80d29ab3bb,0.9877879308890963,29.21090277777778,-25.825324074074075,1,SP,SP
