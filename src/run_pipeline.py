@@ -55,7 +55,11 @@ def main():
     orders_csv = DATA_DIR / "orders_extracted.csv"
     reviews_csv = DATA_DIR / "review_impact.csv"
 
-    if os.getenv("USE_LOCAL_CSV", "false").lower() == "true" and orders_csv.exists():
+    if (
+        os.getenv("USE_LOCAL_CSV", "false").lower() == "true"
+        and orders_csv.exists()
+        and reviews_csv.exists()
+    ):
         df = pd.read_csv(orders_csv)
         review_df = pd.read_csv(reviews_csv)
     else:
