@@ -16,8 +16,8 @@ This repository is designed to run cleanly from a fresh clone in an isolated Pyt
 
 1. **Clone the repository and enter the project directory:**
    ```bash
-   git clone [https://github.com/tejsai123/BAN5003-Project-Repository.git](https://github.com/tejsai123/BAN5003-Project-Repository.git)
-   cd BAN5003-Project-Repository
+   git clone https://github.com/tejsai123/BAN5003-Project-Repository.git
+cd BAN5003-Project-Repository
    ```
 
 2. **Create and activate a virtual environment (`venv`):**
