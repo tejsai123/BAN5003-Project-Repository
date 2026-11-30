@@ -117,4 +117,4 @@ Every statistic, evaluation metric, visual chart, and AI communication artifact 
 | **Model comparison & test performance** (Validation & Test Precision@5%, Recall@5%, Lift) | `outputs/model_metrics.csv` | `src/run_pipeline.py` (`precision_recall_at_top_k()`) |
 | **Primary operational drivers of late risk** (standardized log-odds coefficients) | `outputs/chart_feature_drivers.png` | `src/run_pipeline.py` (Chart 2, `LogisticRegression.coef_`) |
 | **Actionable Monday CX outreach list** (top 5% highest-risk orders from final week) | `outputs/sample_weekly_call_list.csv` | `src/run_pipeline.py` (Step 5 call list export) |
-| **Proactive customer delay email templates** (structured prompt, raw Claude output, & team edits) | `ai/prompts/2026-11-29_outreach_templates.md` | Downstream LLM drafting template (Claude 3.5 Sonnet, run `2026-11-29`) |
+| **Proactive customer delay email templates** (structured prompt, raw Claude output, & team edits) | `ai/prompts/2026-11-26_outreach_templates.md` | Downstream LLM drafting template (Claude Sonnet 5.5, run 2026-11-26) |
