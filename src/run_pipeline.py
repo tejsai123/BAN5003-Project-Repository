@@ -90,7 +90,13 @@ def main():
     df = df[valid_mask].sort_values("order_purchase_timestamp").reset_index(drop=True)
     print(f"Dropped {dropped_count} bad-timestamp orders. Clean rows: {len(df)}")
 
-    
+           # Verify that each order appears only once
+    duplicate_count = df["order_id"].duplicated().sum()
+
+    if duplicate_count > 0:
+        raise ValueError(f"Found {duplicate_count} duplicate order IDs.")
+
+    print("Order ID uniqueness check passed.")
 
     df["days_purchase_to_handoff"] = (
         df["order_delivered_carrier_date"] - df["order_purchase_timestamp"]
