@@ -85,10 +85,7 @@ def main():
     df = df[valid_mask].sort_values("order_purchase_timestamp").reset_index(drop=True)
     print(f"Dropped {dropped_count} bad-timestamp orders. Clean rows: {len(df)}")
 
-    df["total_weight_g"] = df.groupby("primary_category")["total_weight_g"].transform(
-        lambda s: s.fillna(s.median())
-    )
-    df["total_weight_g"] = df["total_weight_g"].fillna(df["total_weight_g"].median())
+    
 
     df["days_purchase_to_handoff"] = (
         df["order_delivered_carrier_date"] - df["order_purchase_timestamp"]
@@ -121,7 +118,18 @@ def main():
     train_df = df.iloc[:train_end].copy()
     val_df = df.iloc[train_end:val_end].copy()
     test_df = df.iloc[val_end:].copy()
+    
+    # Calculate weight medians using training data only
+    category_medians = train_df.groupby("primary_category")["total_weight_g"].median()
+    overall_median = train_df["total_weight_g"].median()
 
+    # Apply training medians to all three datasets
+    for split_df in [train_df, val_df, test_df]:
+        split_df["total_weight_g"] = split_df["total_weight_g"].fillna(
+            split_df["primary_category"].map(category_medians)
+        )
+        split_df["total_weight_g"] = split_df["total_weight_g"].fillna(overall_median)
+    
     preprocessor = ColumnTransformer(
         transformers=[
             (
