@@ -1,4 +1,5 @@
 import os
+from sklearn.base import clone
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -147,13 +148,13 @@ def main():
 
     lr_pipeline = Pipeline(
         [
-            ("prep", preprocessor),
+            ("prep", clone(preprocessor)),
             ("clf", LogisticRegression(max_iter=1000, random_state=RANDOM_STATE)),
         ]
     )
     hgb_pipeline = Pipeline(
         [
-            ("prep", preprocessor),
+            ("prep", clone(preprocessor)),
             ("clf", HistGradientBoostingClassifier(random_state=RANDOM_STATE)),
         ]
     )
